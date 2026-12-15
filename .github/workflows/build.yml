@@ -8,7 +8,11 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Unzip
-        run: unzip -o keymacro-26.1.2.zip -d mod
+        run: |
+          ls -la
+          zipfile=$(find . -maxdepth 1 -iname '*.zip' | head -n 1)
+          echo "Found: $zipfile"
+          unzip -o "$zipfile" -d mod
 
       - uses: actions/setup-java@v4
         with:
